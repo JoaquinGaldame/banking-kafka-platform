@@ -70,6 +70,18 @@ services:
       - kafka
     restart: unless-stopped
 
+  # ─── METRICS CONSUMER ─────────────────────────────────────────────
+  metrics-consumer:
+    build:
+      context: .
+      dockerfile: services/metrics-consumer/Dockerfile
+    container_name: argbank-metrics-consumer
+    depends_on:
+      - kafka
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+
   # ─── MÉTRICAS ─────────────────────────────────────────────
   prometheus:
     image: prom/prometheus
